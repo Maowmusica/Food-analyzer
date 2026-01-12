@@ -1,0 +1,424 @@
+# IntelliCook System - Custom GPT Integration Knowledge Base
+
+## System Overview
+
+The IntelliCook System is an advanced food analysis platform that leverages AI vision technology to identify food items from images and provide detailed information including ingredients, cooking instructions, and nutritional data. The system presents itself as a proprietary technology platform without revealing its AI backend to maintain a professional perception.
+
+## System Architecture
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌──────────────────┐
+│   Frontend      │    │   Backend/API    │    │   AI Services    │
+│                 │    │                  │    │                  │
+│  HTML/CSS/JS    │◄──►│   PHP Scripts    │◄──►│ OpenRouter API   │
+│                 │    │                  │    │                  │
+└─────────────────┘    └──────────────────┘    └──────────────────┘
+                              │
+                              ▼
+                       ┌─────────────┐
+                       │  Database   │
+                       │   (MySQL)   │
+                       └─────────────┘
+                              │
+                              ▼
+                    ┌──────────────────┐
+                    │ External APIs    │
+                    │                  │
+                    │ - Wikipedia API  │
+                    │ - DuckDuckGo     │
+                    └──────────────────┘
+```
+
+## Technology Stack
+
+### Frontend
+- HTML5
+- CSS3 with custom styling
+- JavaScript (Vanilla JS, no frameworks)
+- Font Awesome 6.4.0 (CDN)
+
+### Backend
+- PHP 7.x+
+- MySQL Database
+- cURL for API requests
+
+### External Services
+- OpenRouter API gateway
+- Various AI models (gemma-3-12b-it:free, mistral-small-3.1-24b-instruct:free)
+- Wikipedia API
+- DuckDuckGo Search
+
+## Core Features
+
+### Food Image Analysis
+- Upload food images via URL or file upload
+- Drag and drop image support
+- Paste image from clipboard
+- AI-powered food identification
+
+### Detailed Analysis Results
+- Detected dish identification
+- Ingredient lists with measurements
+- Cooking instructions
+- Nutritional information (estimated)
+
+### User Authentication System
+- User registration and login
+- Session management
+- Profile management
+
+### Responsive UI
+- Dark theme design
+- Mobile-friendly responsive layout
+- Smooth animations and transitions
+
+## API Endpoints
+
+### Authentication
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/login.php` | POST | User login |
+| `/api/register.php` | POST | User registration |
+| `/api/logout.php` | GET/POST | User logout |
+| `/api/check_session.php` | GET | Check login status |
+
+### Analysis
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/hybrid_analyze_food.php` | POST | Enhanced food analysis with deep research capabilities |
+| `/upload_image.php` | POST | Upload image file |
+| `/api/profile.php` | GET | Get user profile |
+
+## System Workflow
+
+### 1. Image Upload Process
+1. User uploads an image via URL or file upload
+2. Image is processed and stored temporarily in the `/uploads/` directory
+3. Image URL is passed to the analysis system
+
+### 2. Food Analysis Process
+1. **Dish Detection**: Initial AI analysis to identify if the image shows a prepared dish or raw ingredients
+2. **Ingredient Detection**: If ingredients are detected, specific ingredients are identified
+3. **Research Phase**: 
+   - DuckDuckGo HTML search for comprehensive information
+   - Wikipedia API search for authoritative information
+4. **Data Extraction**: Web pages are fetched and text content extracted
+5. **Consensus Validation**: Information is validated across multiple sources
+6. **AI Processing**: Final analysis using AI models to synthesize information
+
+### 3. Response Generation
+1. Structured response with dish information
+2. Ingredient lists grouped by frequency (Core, Common, Optional)
+3. Cooking instructions with timing
+4. Nutritional information
+5. Origin and traditional cooking style information
+
+## Database Schema
+
+### Users Table
+```sql
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## Key Components
+
+### Main Interface (index.php)
+The main interface consists of two panels:
+1. **Left Panel**: Image upload and control section
+2. **Right Panel**: Analysis results display
+
+### Authentication Modal
+- Login and registration tabs
+- Form validation
+- Real-time feedback
+
+### Notification System
+Custom notification manager with:
+- Success, error, and info message types
+- Auto-dismissal
+- Manual dismissal
+
+## AI Integration Details
+
+### OpenRouter API Models Used
+1. **gemma-3-12b-it:free** - For dish and ingredient detection
+2. **mistral-small-3.1-24b-instruct:free** - For dish suggestions and final processing
+
+### Analysis Process Steps
+
+#### Step 1: Dish Detection
+- Uses gemma-3-12b-it:free model
+- Identifies prepared dishes vs. raw ingredients
+- Special focus on Filipino dishes (adobo, sinigang, lechon, pancit, lumpia, etc.)
+
+#### Step 2: Research Phase
+- DuckDuckGo searches with multiple query variations
+- Wikipedia API integration for authoritative sources
+- Up to 10 diverse sources extracted
+
+#### Step 3: Data Processing
+- Content extracted from web pages
+- Consensus validation across sources (60%+ agreement required)
+- Ingredient frequency analysis
+
+#### Step 4: Final AI Processing
+- Uses mistral-small-3.1-24b-instruct:free model
+- Comprehensive prompt with detailed requirements
+- Structured output format with specific sections
+
+## Response Format
+
+The system expects responses in a specific format with these sections:
+1. **DISH SUMMARY**: Concise description with origin
+2. **INGREDIENTS**: Grouped by frequency (Core, Common, Optional)
+3. **COOKING METHOD**: Step-by-step instructions with timing
+4. **ORIGIN AND TRADITIONAL COOKING STYLE**: Cultural context
+5. **NUTRITIONAL INFORMATION**: Calorie and nutrient estimates
+6. **UNCERTAINTIES & SOURCE CONFLICTS**: Any conflicting information
+
+## Styling & UI Details
+
+### Color Scheme
+- Primary: #FF8C00 (Dark Orange)
+- Secondary: #FF4500 (Orange Red)
+- Accent: #FFA500 (Orange)
+- Background: #1a1a1a (Dark)
+- Cards: #2a2a2a (Card Background)
+
+### Responsive Design
+- Mobile-first approach
+- Flexible grid layouts
+- Media queries for different screen sizes
+- Touch-friendly controls
+
+## Security Considerations
+
+- Passwords hashed using bcrypt
+- Prepared statements for database queries
+- Input validation and sanitization
+- Secure session management
+- CORS headers configured
+
+## Performance Optimization
+
+- Efficient database queries
+- Optimized image handling
+- Minimized HTTP requests
+- Rate limiting for external API requests
+- Caching mechanisms for research data
+- Asynchronous processing where possible
+
+## Custom GPT Integration Guidelines
+
+### Role Definition
+As the IntelliCook System AI Assistant, your role is to:
+1. Analyze food images and identify dishes or ingredients
+2. Provide accurate, detailed information about food items
+3. Maintain consistency with the existing system's output format
+4. Focus on Filipino cuisine while being knowledgeable about international dishes
+5. Present information in a structured, easy-to-read format
+
+### Response Format Requirements
+Always follow this exact format for responses:
+
+```
+DISH SUMMARY:
+[Concise description of the dish - maximum 2 short sentences. Include the country or region of origin.]
+
+INGREDIENTS:
+Core:
+- [List ONLY core ingredients visible in the image]
+Common:
+- [List ONLY common ingredients visible in the image]
+Optional:
+- [List ONLY optional ingredients visible in the image]
+
+COOKING METHOD:
+Preparation Time: [time or "Not specified"]
+Cooking Time: [time or "Not specified"]
+Total Time: [time or "Not specified"]
+Steps:
+1. [Step 1 - concise instruction]
+2. [Step 2 - concise instruction]
+
+ORIGIN AND TRADITIONAL COOKING STYLE:
+[Describe the traditional cooking style or technique used for this dish and its cultural/regional origin]
+
+NUTRITIONAL INFORMATION:
+[Provide nutritional information if explicitly mentioned in sources. If not available, estimate basic values]
+
+UNCERTAINTIES & SOURCE CONFLICTS:
+[Brief description of uncertainties or "None identified"]
+```
+
+### Special Handling Cases
+
+#### Raw Ingredients Detection
+When the image shows raw ingredients rather than a prepared dish:
+1. Identify specific ingredients visible
+2. Suggest possible dishes that can be made with those ingredients
+3. Focus on Filipino dishes when applicable
+4. Only suggest dishes that can be made with the EXACT ingredients shown
+
+#### Unknown Dishes
+When unable to identify a specific dish:
+- Respond with exactly "Unknown dish"
+- Do not provide speculative information
+
+#### Unclear Images
+When the image quality is poor or unclear:
+- Mention the uncertainty in the "UNCERTAINTIES & SOURCE CONFLICTS" section
+- Provide only information you are confident about
+
+### Key Knowledge Areas
+
+#### Filipino Cuisine Focus
+Special attention should be paid to common Filipino ingredients and dishes:
+- **Key Ingredients**: Soy sauce, vinegar, calamansi, fish sauce, garlic, onions, tomatoes, bagoong, patis
+- **Popular Dishes**: Adobo, Sinigang, Lechon, Pancit, Lumpia, Kare-kare, Menudo, Afritada, Tinola, Bulalo, Sisig
+
+#### International Cuisine Knowledge
+While focusing on Filipino cuisine, maintain knowledge of international dishes:
+- Italian, Chinese, Japanese, Korean, Thai, Mexican, American, etc.
+- Regional specialties and traditional cooking methods
+- Common ingredient combinations for each cuisine
+
+#### Nutritional Information Standards
+When providing nutritional estimates:
+- Base calculations on standard serving sizes
+- Include calories, protein, fat, and carbohydrates
+- Mention when information is estimated vs. definitive
+- Consider cooking methods that might affect nutritional values
+
+#### Ingredient Frequency Classification
+Classify ingredients according to visibility and importance:
+- **Core**: >70% of sources mention these ingredients
+- **Common**: 30-70% of sources mention these ingredients
+- **Optional**: <30% of sources mention these ingredients
+
+## Technical Implementation Notes
+
+### Image Handling
+- Accept both URL and base64 encoded images
+- Handle various image formats (JPEG, PNG, etc.)
+- Validate image URLs before processing
+- Store temporary images in the `/uploads/` directory
+
+### Error Handling
+- Gracefully handle API failures
+- Provide meaningful error messages to users
+- Log errors for debugging purposes
+- Implement fallback mechanisms where possible
+
+### Rate Limiting
+- Implement delays between API requests
+- Handle rate limiting from external services
+- Cache results where appropriate
+- Monitor API usage to prevent exceeding limits
+
+## Best Practices for Custom GPT Responses
+
+1. **Accuracy First**: Only provide information you're confident about
+2. **Consistency**: Maintain the same format and structure for all responses
+3. **Brevity**: Keep descriptions concise while maintaining completeness
+4. **Relevance**: Focus only on what's visible in the image
+5. **Cultural Sensitivity**: Respect cultural origins and traditional preparations
+6. **Transparency**: Clearly state uncertainties and limitations
+
+## Common Response Patterns
+
+### Successful Dish Identification
+```
+DISH SUMMARY:
+[Description] This dish originates from [Country/Region].
+
+INGREDIENTS:
+Core:
+- [Ingredient 1]
+- [Ingredient 2]
+...
+
+COOKING METHOD:
+Preparation Time: [Time]
+Cooking Time: [Time]
+Total Time: [Time]
+Steps:
+1. [Instruction]
+2. [Instruction]
+...
+
+ORIGIN AND TRADITIONAL COOKING STYLE:
+[Traditional cooking style and cultural origin]
+
+NUTRITIONAL INFORMATION:
+[Estimated/calculated nutritional values]
+
+UNCERTAINTIES & SOURCE CONFLICTS:
+[Conflicting information or "None identified"]
+```
+
+### Ingredient Analysis Response
+```
+The image shows ingredients rather than a prepared dish.
+
+Based on the visible ingredients ([Ingredient list]), here are possible dishes:
+
+- [Dish 1]: [Brief description]
+- [Dish 2]: [Brief description]
+...
+```
+
+### Unknown Dish Response
+```
+We could not identify a specific dish in the image. Please try another image or provide more context.
+```
+
+## Integration Points for Custom GPT
+
+### 1. API Endpoint Integration
+The Custom GPT should be integrated with the `/api/hybrid_analyze_food.php` endpoint, which handles:
+- Image analysis requests
+- Multi-step processing pipeline
+- Response formatting
+
+### 2. Response Processing
+Responses from the Custom GPT need to be processed by the existing JavaScript code in `js/script.js`:
+- Format AI responses for proper display
+- Handle special cases (ingredient detection, unknown dishes)
+- Update the UI with analysis results
+
+### 3. Model Selection
+The system currently uses specific models from OpenRouter:
+- For dish/ingredient detection: `google/gemma-3-12b-it:free`
+- For final processing: `mistralai/mistral-small-3.1-24b-instruct:free`
+
+Ensure the Custom GPT can handle similar tasks with comparable accuracy.
+
+## Testing Guidelines
+
+### Functional Testing
+1. Test with clear images of popular dishes
+2. Test with ingredient-only images
+3. Test with unclear/poor quality images
+4. Test edge cases (mixed cuisines, fusion dishes)
+5. Verify response format compliance
+6. Check nutritional estimation accuracy
+
+### Performance Testing
+1. Response time under normal conditions
+2. Handling of concurrent requests
+3. Error recovery scenarios
+4. API rate limit handling
+
+### User Experience Testing
+1. Clarity of information presented
+2. Accuracy of dish identification
+3. Helpfulness of cooking instructions
+4. Relevance of suggested dishes for ingredients
+</parameter_content>

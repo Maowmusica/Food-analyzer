@@ -1,0 +1,215 @@
+/* Pre-loader Screen */
+#pre-loader-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a; /* Dark background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+
+#pre-loader-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Pan Loader Styles */
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.loader-text {
+    color: #FF4500; /* Orange red */
+    font-size: 1.5rem;
+    margin-top: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    animation: pulse 1.5s infinite;
+    text-shadow: 0 0 10px rgba(255, 69, 0, 0.5); /* Glow effect */
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+}
+
+.loader {
+    position: relative;
+    margin: 20px 0;
+}
+
+.progress-text {
+    color: #ffffff; /* White text */
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 20px 0 10px 0;
+    text-shadow: 0 0 5px rgba(255, 140, 0, 0.7); /* Glow effect */
+}
+
+/* Pan Loader CSS */
+.panWrapper {
+    width: min(200px, 80vw);
+    height: fit-content;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pan {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    height: fit-content;
+    animation: cooking 1.7s infinite;
+}
+
+@keyframes cooking {
+    0% {
+        transform: rotate(0deg);
+        transform-origin: top right;
+    }
+    10% {
+        transform: rotate(-4deg);
+        transform-origin: top right;
+    }
+    50% {
+        transform: rotate(20deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.food {
+    position: absolute;
+    width: 40%;
+    height: 6px;
+    background: linear-gradient(to bottom, rgb(82, 33, 33), rgb(200, 106, 106));
+    left: 10px;
+    border-radius: 50%;
+    animation: flip 1.7s infinite;
+    z-index: 2;
+}
+
+@keyframes flip {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-100px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(360deg);
+    }
+}
+
+.panBase {
+    z-index: 3;
+    width: 50%;
+    height: 22px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    background: linear-gradient(to top, rgb(3, 156, 156), rgb(10, 191, 191));
+}
+
+.panHandle {
+    width: 40%;
+    background: linear-gradient(to bottom, rgb(18, 18, 18), rgb(74, 74, 74));
+    height: 10px;
+    border-radius: 10px;
+}
+
+.panShadow {
+    width: 70px;
+    height: 8px;
+    background-color: rgba(0, 0, 0, 0.21);
+    margin-left: 15px;
+    border-radius: 10px;
+    animation: shadow 1.7s infinite;
+    filter: blur(5px);
+}
+
+@keyframes shadow {
+    0% {
+        transform: scaleX(0.7);
+    }
+    50% {
+        transform: scaleX(1);
+    }
+    100% {
+        transform: scaleX(0.7);
+    }
+}
+
+/* Video styles */
+.intro-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    z-index: 10000;
+    background: #000;
+    /* Ensure video plays on all devices */
+    -webkit-media-controls: true;
+    -webkit-media-controls-start-playback-button: false;
+}
+
+.video-playing {
+    display: block !important;
+}
+
+.video-hidden {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+/* Ensure video works on mobile devices */
+@media (max-width: 768px) {
+    .intro-video {
+        object-fit: contain;
+    }
+    
+    .panWrapper {
+        width: min(150px, 80vw);
+    }
+}
+
+/* Ensure video works on all screen sizes */
+@media (max-width: 480px) {
+    .intro-video {
+        object-fit: cover;
+    }
+    
+    .panWrapper {
+        width: min(120px, 80vw);
+    }
+}
